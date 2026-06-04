@@ -1,0 +1,18 @@
+[
+  {
+    "date": "2026-05-30",
+    "title": "Started the build journal",
+    "category": "other",
+    "story": "Day one. The plan: log every little thing I make, from paper rockets to robots. Future me — see how far we got.",
+    "tags": ["beginning"],
+    "photo": ""
+  },
+  {
+    "date": "2026-05-24",
+    "title": "Paper rocket that actually flew",
+    "category": "papercraft",
+    "story": "Folded a rocket from one sheet and launched it off a rubber band. Took about six tries to get the fins straight enough that it didn't spin sideways. Learned that the nose needs a tiny bit of weight or it tips over.",
+    "tags": ["paper", "first-try", "flight"],
+    "photo": ""
+  }
+]

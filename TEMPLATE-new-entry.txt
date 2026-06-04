@@ -1,0 +1,26 @@
+COPY THE BLOCK BELOW (including the curly braces) and paste it into entries.json
+as a new item in the list. Put it right after the opening [ to keep newest on top.
+Remember a comma after the } if another entry follows it.
+
+  {
+    "date": "2026-06-15",
+    "title": "What you built, in a few words",
+    "category": "electronics",
+    "story": "The story. What you tried, what broke, what you figured out. This is the part future-you will love reading. A couple of sentences is plenty.",
+    "tags": ["sensors", "first-try"],
+    "photo": "photos/your-photo.jpg"
+  }
+
+------------------------------------------------------------
+FIELD NOTES
+
+date      Format is YYYY-MM-DD  (year-month-day). e.g. 2026-06-15
+title     Short. The headline of the project.
+category  Pick ONE of these exact words:
+            papercraft   lego   electronics   coding   robotics   ai   other
+story     The notes. Leave as "" if you want to skip it.
+tags      A list in [square brackets], each tag in "quotes", commas between.
+            Use [] for no tags.
+photo     Path to a photo in the photos folder, or "" for no photo.
+
+That's it. Save the file, push to GitHub, and the site updates itself in a few seconds.
