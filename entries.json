@@ -1,9 +1,9 @@
 [
   {
     "date": "2026-06-04",
-    "title": "LEGO Spike spinning ride with lights",
+    "title": "LEGO Spike ferris wheel",
     "category": "lego",
-    "story": "Built a motorized spinning ride at a LEGO Spike workshop. Figured out how to attach the arms so they spin without falling off, and programmed the LED brick to change colors while it moves. The tricky part was balancing the weight on each arm so it didn't wobble.",
+    "story": "Built a motorized ferris wheel at a LEGO Spike workshop. Figured out how to attach the passenger cars so they hang freely while the wheel spins, and programmed the LED brick to change colors. The tricky part was getting the gear ratio right so it turned smoothly without stalling.",
     "tags": ["lego-spike", "motors", "LEDs", "workshop"],
     "photo": "photos/proj_1_lego.jpg"
   }
