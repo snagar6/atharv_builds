@@ -11,76 +11,100 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>" />
   <style>
     :root {
-      --bg: #faf9f6;
+      --bg: #fffcf7;
       --card: #ffffff;
       --ink: #1c1b19;
       --muted: #78736b;
       --faint: #a8a39a;
       --line: #e7e3da;
-      --accent: #b9700f;
+      --accent: #e8650a;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       background: var(--bg);
+      background-image: radial-gradient(circle at 20% 50%, rgba(255, 200, 100, 0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(120, 200, 255, 0.1) 0%, transparent 40%);
       color: var(--ink);
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.65;
       padding: 0 20px;
+      min-height: 100vh;
     }
     .wrap { max-width: 720px; margin: 0 auto; padding: 56px 0 80px; }
 
-    header { margin-bottom: 36px; }
+    header { margin-bottom: 36px; text-align: center; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 7px;
-      color: var(--accent); font-size: 13px; font-weight: 600;
-      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px;
+      color: var(--accent); font-size: 14px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px;
     }
-    h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
-    .sub { color: var(--muted); margin-top: 10px; max-width: 34em; }
+    h1 {
+      font-size: 38px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15;
+      background: linear-gradient(135deg, #1c1b19 0%, #e8650a 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .sub { color: var(--muted); margin-top: 12px; max-width: 34em; margin-left: auto; margin-right: auto; font-size: 16px; }
 
-    .stats { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 8px; }
+    .stats { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 8px; justify-content: center; }
     .stat {
-      flex: 1; min-width: 120px; background: var(--card);
-      border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+      flex: 1; min-width: 140px; max-width: 200px; background: var(--card);
+      border: 1px solid var(--line); border-radius: 16px; padding: 18px 16px;
+      text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .stat .n { font-size: 26px; font-weight: 700; }
-    .stat .l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .stat:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+    .stat .n { font-size: 30px; font-weight: 800; }
+    .stat .l { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .stat .emoji { font-size: 22px; margin-bottom: 6px; }
 
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 28px 0 8px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 28px 0 8px; justify-content: center; }
     .chip {
-      font-size: 13px; padding: 6px 13px; border-radius: 999px; cursor: pointer;
+      font-size: 13px; padding: 7px 15px; border-radius: 999px; cursor: pointer;
       border: 1px solid var(--line); background: var(--card); color: var(--muted);
-      transition: all .15s ease; user-select: none;
+      transition: all .2s ease; user-select: none;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
     }
-    .chip:hover { border-color: var(--faint); }
-    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 3px 12px rgba(232,101,10,0.25); }
 
     .timeline { position: relative; margin-top: 22px; }
     .item { position: relative; padding-left: 30px; padding-bottom: 26px; }
     .item::before {
       content: ""; position: absolute; left: 6px; top: 22px; bottom: -4px;
-      width: 2px; background: var(--line);
+      width: 2px; background: linear-gradient(to bottom, var(--line), transparent);
     }
     .item:last-child::before { display: none; }
     .dot {
       position: absolute; left: 0; top: 7px; width: 14px; height: 14px;
       border-radius: 50%; border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px rgba(0,0,0,0.05);
     }
     .card {
       background: var(--card); border: 1px solid var(--line);
-      border-radius: 16px; padding: 16px 18px;
+      border-radius: 18px; padding: 18px 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
     .meta { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; font-size: 12px; color: var(--faint); margin-bottom: 5px; }
-    .badge { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; }
-    .card h3 { font-size: 17px; font-weight: 650; letter-spacing: -0.01em; }
-    .story { color: #4a463f; font-size: 15px; margin-top: 6px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
-    .tag { font-size: 11px; color: var(--muted); background: #f1efe9; padding: 3px 9px; border-radius: 999px; }
-    .photo { margin-top: 12px; width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
+    .badge { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+    .card h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+    .story { color: #4a463f; font-size: 15px; margin-top: 8px; line-height: 1.7; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag { font-size: 11px; color: var(--accent); background: rgba(232,101,10,0.08); padding: 4px 10px; border-radius: 999px; font-weight: 500; }
+    .photo { margin-top: 14px; width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; }
 
-    .profile { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 3px solid var(--line); margin-bottom: 16px; }
-    footer { text-align: center; color: var(--faint); font-size: 13px; margin-top: 44px; }
+    .profile {
+      width: 130px; height: 130px; border-radius: 50%; object-fit: cover;
+      border: 4px solid #fff; margin-bottom: 18px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1), 0 0 0 3px rgba(232,101,10,0.15);
+    }
+    footer {
+      text-align: center; color: var(--faint); font-size: 14px; margin-top: 52px;
+      padding-top: 24px; border-top: 1px solid var(--line);
+    }
     .empty { text-align: center; color: var(--faint); padding: 48px 0; }
   </style>
 </head>
@@ -97,7 +121,7 @@
     <div class="filters" id="filters"></div>
     <div class="timeline" id="timeline"></div>
 
-    <footer>Keep building. Future you is watching.</footer>
+    <footer>🚀 Keep building. Future you is watching.</footer>
   </div>
 
   <script>
@@ -131,16 +155,10 @@
     function renderStats() {
       const total = entries.length;
       const cats = new Set(entries.map(e => e.category)).size;
-      let days = 0;
-      if (entries.length) {
-        const first = [...entries].sort((a,b) => a.date < b.date ? -1 : 1)[0].date;
-        days = Math.max(0, Math.round((Date.now() - new Date(first + "T00:00:00")) / 86400000));
-      }
       document.getElementById("stats").innerHTML = [
-        ["Projects logged", total],
-        ["Skill areas", cats],
-        ["Days on the journey", days]
-      ].map(([l,n]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+        ["\u{1F6E0}\uFE0F", "Projects built", total],
+        ["\u{1F3AF}", "Skill areas", cats]
+      ].map(([emoji,l,n]) => `<div class="stat"><div class="emoji">${emoji}</div><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
     }
 
     function renderFilters() {
