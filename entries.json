@@ -1,10 +1,10 @@
 [
   {
-    "date": "2026-05-30",
-    "title": "Started the build journal",
-    "category": "other",
-    "story": "Day one. The plan: log every little thing I make, from paper rockets to robots. Future me — see how far we got.",
-    "tags": ["beginning"],
-    "photo": ""
+    "date": "2026-06-04",
+    "title": "LEGO Spike spinning ride with lights",
+    "category": "lego",
+    "story": "Built a motorized spinning ride at a LEGO Spike workshop. Figured out how to attach the arms so they spin without falling off, and programmed the LED brick to change colors while it moves. The tricky part was balancing the weight on each arm so it didn't wobble.",
+    "tags": ["lego-spike", "motors", "LEDs", "workshop"],
+    "photo": "photos/proj_1_lego.jpg"
   }
 ]
