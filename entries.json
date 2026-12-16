@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-10-15",
+    "title": "Ford Bronco LEGO model",
+    "category": "lego",
+    "story": "Atharv built a Ford Bronco LEGO model with about 900 pieces. He worked on it for three days after coming home from school and was pumped to finish it.",
+    "tags": ["lego", "ford-bronco", "900-piece-build", "three-day-build"],
+    "photo": "photos/ford-bronco-model-3.jpg",
+    "photos": [
+      "photos/ford-bronco-model-3.jpg",
+      "photos/ford-bronco-model-1.jpg",
+      "photos/ford-bronco-model-2.jpg",
+      "photos/ford-bronco-model-4.jpg",
+      "photos/ford-bronco-model-5.jpg"
+    ]
+  },
+  {
     "date": "2026-06-04",
     "title": "LEGO Spike ferris wheel",
     "category": "lego",

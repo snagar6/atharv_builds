@@ -95,6 +95,19 @@
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .tag { font-size: 11px; color: var(--accent); background: rgba(232,101,10,0.08); padding: 4px 10px; border-radius: 999px; font-weight: 500; }
     .photo { margin-top: 14px; width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .photo-grid .photo { margin-top: 0; height: 220px; object-fit: cover; }
+    .photo-grid .photo:first-child { grid-column: 1 / -1; height: auto; object-fit: contain; }
+    @media (max-width: 520px) {
+      .photo-grid { grid-template-columns: 1fr; }
+      .photo-grid .photo:first-child { grid-column: auto; }
+      .photo-grid .photo { height: auto; }
+    }
 
     .profile {
       width: 130px; height: 130px; border-radius: 50%; object-fit: cover;
@@ -214,7 +227,12 @@
       el.innerHTML = list.map(e => {
         const c = cat(e.category);
         const tags = (e.tags||[]).map(t => `<span class="tag">${esc(t)}</span>`).join("");
-        const photo = e.photo ? `<img class="photo" src="${esc(e.photo)}" alt="${esc(e.title)}" loading="lazy">` : "";
+        const photos = Array.isArray(e.photos) && e.photos.length
+          ? e.photos
+          : (e.photo ? [e.photo] : []);
+        const photo = photos.length
+          ? `<div class="photo-grid">${photos.map(src => `<img class="photo" src="${esc(src)}" alt="${esc(e.title)}" loading="lazy">`).join("")}</div>`
+          : "";
         const story = e.story ? `<p class="story">${esc(e.story)}</p>` : "";
         return `<div class="item">
           <span class="dot" style="background:${c.color}"></span>
